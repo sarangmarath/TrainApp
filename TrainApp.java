@@ -1,24 +1,22 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.TreeSet;
+import java.util.SortedSet;
 
 public class TrainApp {
     public static void main(String[] args) {
         System.out.println("=========================================");
-        System.out.println(" === Train Consist Management App === ");
+        System.out.println("   === Train Consist Management App ===  ");
         System.out.println("=========================================");
 
-        List<String> trainConsist = new ArrayList<>();
+        System.out.println("\n--- UC4: Ordered Bogie IDs ---");
+        SortedSet<String> sortedIds = new TreeSet<>();
 
-        System.out.println("Train initialized successfully...");
-        System.out.println("Initial Bogie Count : " + trainConsist.size());
+        sortedIds.add("BOG-105");
+        sortedIds.add("BOG-101");
+        sortedIds.add("BOG-103");
+        sortedIds.add("BOG-102");
 
-        // UC2: Add Passenger Bogies
-        System.out.println("\n--- UC2: Add Passenger Bogies ---");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-
-        System.out.println("Updated Bogie Count : " + trainConsist.size());
-        System.out.println("Current Train Consist : " + trainConsist);
+        System.out.println("IDs sorted automatically: " + sortedIds);
+        System.out.println("Smallest ID: " + sortedIds.first());
+        System.out.println("Largest ID: " + sortedIds.last());
     }
 }
