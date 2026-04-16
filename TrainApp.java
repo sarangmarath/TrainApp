@@ -1,17 +1,20 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+
+class Bogie {
+    String type;
+    int capacity;
+    Bogie(String t, int c) { this.type = t; this.capacity = c; }
+    @Override public String toString() { return type + "(" + capacity + ")"; }
+}
 
 public class TrainApp {
     public static void main(String[] args) {
-        System.out.println("\n--- UC6: Bogie Capacity Map ---");
-        Map<String, Integer> capacities = new HashMap<>();
+        List<Bogie> list = new ArrayList<>();
+        list.add(new Bogie("Sleeper", 72));
+        list.add(new Bogie("AC Chair", 54));
+        list.add(new Bogie("General", 90));
 
-        capacities.put("Sleeper", 72);
-        capacities.put("AC Chair", 54);
-        capacities.put("Cargo", 120);
-
-        for (Map.Entry<String, Integer> entry : capacities.entrySet()) {
-            System.out.println(entry.getKey() + " Capacity: " + entry.getValue());
-        }
+        Collections.sort(list, (b1, b2) -> Integer.compare(b1.capacity, b2.capacity));
+        System.out.println("Bogies sorted by capacity: " + list);
     }
 }
