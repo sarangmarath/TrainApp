@@ -1,17 +1,13 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class TrainApp {
     public static void main(String[] args) {
-        System.out.println("\n--- UC6: Bogie Capacity Map ---");
-        Map<String, Integer> capacities = new HashMap<>();
-
-        capacities.put("Sleeper", 72);
-        capacities.put("AC Chair", 54);
-        capacities.put("Cargo", 120);
-
-        for (Map.Entry<String, Integer> entry : capacities.entrySet()) {
-            System.out.println(entry.getKey() + " Capacity: " + entry.getValue());
+        List<String> consist = new ArrayList<>(Arrays.asList("Engine", "Sleeper", "Cargo", "AC Chair"));
+        Iterator<String> it = consist.iterator();
+        while (it.hasNext()) {
+            String b = it.next();
+            if (b.equals("Engine") || b.equals("Cargo")) it.remove();
         }
+        System.out.println("Filtered list (Passenger only): " + consist);
     }
 }
