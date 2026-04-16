@@ -1,24 +1,17 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrainApp {
     public static void main(String[] args) {
-        System.out.println("=========================================");
-        System.out.println(" === Train Consist Management App === ");
-        System.out.println("=========================================");
+        System.out.println("\n--- UC6: Bogie Capacity Map ---");
+        Map<String, Integer> capacities = new HashMap<>();
 
-        List<String> trainConsist = new ArrayList<>();
+        capacities.put("Sleeper", 72);
+        capacities.put("AC Chair", 54);
+        capacities.put("Cargo", 120);
 
-        System.out.println("Train initialized successfully...");
-        System.out.println("Initial Bogie Count : " + trainConsist.size());
-
-        // UC2: Add Passenger Bogies
-        System.out.println("\n--- UC2: Add Passenger Bogies ---");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-
-        System.out.println("Updated Bogie Count : " + trainConsist.size());
-        System.out.println("Current Train Consist : " + trainConsist);
+        for (Map.Entry<String, Integer> entry : capacities.entrySet()) {
+            System.out.println(entry.getKey() + " Capacity: " + entry.getValue());
+        }
     }
 }
