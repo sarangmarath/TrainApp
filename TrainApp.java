@@ -1,17 +1,10 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class TrainApp {
     public static void main(String[] args) {
-        System.out.println("\n--- UC6: Bogie Capacity Map ---");
-        Map<String, Integer> capacities = new HashMap<>();
-
-        capacities.put("Sleeper", 72);
-        capacities.put("AC Chair", 54);
-        capacities.put("Cargo", 120);
-
-        for (Map.Entry<String, Integer> entry : capacities.entrySet()) {
-            System.out.println(entry.getKey() + " Capacity: " + entry.getValue());
-        }
+        Map<String, List<String>> groups = new HashMap<>();
+        groups.put("AC", Arrays.asList("BOG-1", "BOG-2"));
+        groups.put("Sleeper", Arrays.asList("BOG-3", "BOG-4"));
+        System.out.println("Grouped Bogies: " + groups);
     }
 }
