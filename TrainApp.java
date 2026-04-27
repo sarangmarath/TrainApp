@@ -1,22 +1,21 @@
-import java.util.*;
-
 public class TrainApp {
+
+    static boolean search(String[] a, String key){
+        if(a.length==0)
+            throw new IllegalStateException("Empty data");
+
+        for(String x:a)
+            if(x.equals(key)) return true;
+
+        return false;
+    }
+
     public static void main(String[] args) {
-        String[] a = {"BG309","BG101","BG205"};
-        Arrays.sort(a);
-
-        int l=0,h=a.length-1;
-        String key="BG205";
-        boolean found=false;
-
-        while(l<=h){
-            int m=(l+h)/2;
-            int c=a[m].compareTo(key);
-            if(c==0){ found=true; break; }
-            else if(c<0) l=m+1;
-            else h=m-1;
+        try{
+            String[] a = {};
+            search(a,"BG101");
+        } catch(Exception e){
+            System.out.println(e.getMessage());
         }
-
-        System.out.println(found);
     }
 }
