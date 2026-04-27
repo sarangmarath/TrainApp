@@ -1,21 +1,26 @@
-class InvalidCapacityException extends Exception {
-    InvalidCapacityException(String msg){ super(msg); }
+class CargoException extends RuntimeException {
+    CargoException(String m){ super(m); }
 }
 
-class Passenger {
-    int cap;
-    Passenger(int c) throws InvalidCapacityException {
-        if(c<=0) throw new InvalidCapacityException("Invalid");
-        cap=c;
+class Goods {
+    String type;
+    Goods(String t){ type=t; }
+
+    void assign(String c){
+        try{
+            if(type.equals("Rectangular") && c.equals("Petroleum"))
+                throw new CargoException("Unsafe");
+            System.out.println("Assigned");
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        } finally {
+            System.out.println("Done");
+        }
     }
 }
 
 public class TrainApp {
     public static void main(String[] args) {
-        try {
-            new Passenger(-1);
-        } catch(Exception e){
-            System.out.println(e.getMessage());
-        }
+        new Goods("Rectangular").assign("Petroleum");
     }
 }
